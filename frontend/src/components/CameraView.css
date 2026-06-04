@@ -1,0 +1,254 @@
+.camera-view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #2f2f2f;
+}
+
+.camera-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.camera-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── pose badge (top-left) ──────────────────────────────────────────────── */
+
+.pose-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.pose-badge.detected {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+}
+
+.pose-badge.searching {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── shot-state badge (top-right) ───────────────────────────────────────── */
+
+.shot-state-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.state-idle {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.state-primed {
+  background: rgba(255, 107, 0, 0.18);
+  border: 1px solid #FF6B00;
+  color: #FF6B00;
+}
+
+.state-recording {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  animation: badge-pulse 0.7s ease-in-out infinite alternate;
+}
+
+.state-analyzing {
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid #6366f1;
+  color: #a5b4fc;
+}
+
+.state-speaking {
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid #22c55e;
+  color: #22c55e;
+}
+
+@keyframes badge-pulse {
+  from { opacity: 0.65; }
+  to   { opacity: 1; }
+}
+
+/* dot */
+.state-dot { font-size: 8px; line-height: 1; }
+
+/* spinner (ANALYZING) */
+.state-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* animated waveform bars (SPEAKING) */
+.state-waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.state-waveform span {
+  width: 3px;
+  background: #22c55e;
+  border-radius: 2px;
+  animation: wave 0.6s ease-in-out infinite alternate;
+}
+
+.state-waveform span:nth-child(1) { height: 6px;  animation-delay: 0s;    }
+.state-waveform span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+.state-waveform span:nth-child(3) { height: 8px;  animation-delay: 0.3s;  }
+
+@keyframes wave {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1);   }
+}
+
+/* ── debug toggle button ─────────────────────────────────────────────────── */
+
+.dbg-toggle {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  transition: color 0.15s, border-color 0.15s;
+  z-index: 20;
+}
+
+.dbg-toggle:hover  { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.4); }
+.dbg-toggle-on     { color: #facc15; border-color: #facc15; }
+
+/* ── debug panel ─────────────────────────────────────────────────────────── */
+
+.dbg-panel {
+  position: absolute;
+  bottom: 44px;
+  left: 12px;
+  width: 280px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: monospace;
+  font-size: 11px;
+  color: #d4d4d8;
+  backdrop-filter: blur(10px);
+  z-index: 19;
+}
+
+.dbg-section { display: flex; flex-direction: column; gap: 5px; }
+
+.dbg-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dbg-count { color: rgba(255,255,255,0.6); font-weight: 400; }
+
+.dbg-state {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.dbg-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.dbg-label { color: #a1a1aa; white-space: nowrap; }
+
+.dbg-val {
+  text-align: right;
+  white-space: nowrap;
+  color: #fff;
+  min-width: 52px;
+}
+
+.dbg-threshold { color: rgba(255,255,255,0.35); white-space: nowrap; }
+
+/* pass/fail ticks */
+.dbg-ok   { color: #22c55e; font-weight: 700; }
+.dbg-fail { color: #ef4444; font-weight: 700; }
+
+/* bar */
+.dbg-bar-track {
+  height: 5px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  min-width: 48px;
+}
+
+.dbg-bar-fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 3px;
+  transition: width 0.08s linear;
+}
+
+.dbg-bar-fill.dbg-bar-warn { background: #ef4444; }
